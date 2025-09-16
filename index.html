@@ -1,0 +1,49 @@
+html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Chuck Norris Jokes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background-color: #f5f5f5;
+    }
+    #joke {
+      margin-top: 20px;
+      font-size: 1.2em;
+      color: #333;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      background-color: #ff5733;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chiste aleatorio de Chuck Norris</h1>
+  <button onclick="obtenerChiste()">Mostrar chiste</button>
+  <p id="joke">Haz clic en el botón para reírte 😂</p>
+
+  <script>
+    function obtenerChiste() {
+      fetch('https://api.chucknorris.io/jokes/random')
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById('joke').textContent = data.value;
+        })
+        .catch(error => {
+          document.getElementById('joke').textContent = 'Ocurrió un error al obtener el chiste.';
+          console.error(error);
+        });
+    }
+  </script>
+</body>
+</html>
